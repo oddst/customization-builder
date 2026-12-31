@@ -16,14 +16,14 @@ on:
         description: "Installed now. If the run is refused, reload this page and try again"
         type: choice
         required: true
-        default: "1 on dev in oddst/LoopWorkspace (e6881fb3)"
+        default: "10 on main in oddst/LoopWorkspace (84aef7d8)"
         options:
-          - "1 on dev in oddst/LoopWorkspace (e6881fb3)"
+          - "10 on main in oddst/LoopWorkspace (84aef7d8)"
       # One box per customization, in catalog order
       future_carbs_4h:
         type: boolean
         required: false
-        default: false
+        default: true
         description: "Increase Future Carbs Limit to 4 hours"
       low_carb_limit:
         type: boolean
@@ -48,17 +48,17 @@ on:
       now_line:
         type: boolean
         required: false
-        default: false
+        default: true
         description: "(Included in dev) Add now line to charts"
       lnl_icon:
         type: boolean
         required: false
-        default: false
+        default: true
         description: "(Not compatible with dev) Modify Logo to include LnL icon"
       watch_title:
         type: boolean
         required: false
-        default: false
+        default: true
         description: "(Included in dev) Remove Loop Title on Watch App"
       2hlollipop:
         type: boolean
@@ -68,7 +68,7 @@ on:
       meal_days:
         type: boolean
         required: false
-        default: false
+        default: true
         description: "(Included in dev) Display 2 Days of Meal History"
       meal_week:
         type: boolean
@@ -78,17 +78,17 @@ on:
       cgm_sensor_notes:
         type: boolean
         required: false
-        default: false
+        default: true
         description: "(Included in dev) Report CGM Sensor Status to Nightscout"
       profiles:
         type: boolean
         required: false
-        default: false
+        default: true
         description: "Profile Save & Load"
       basal_lock:
         type: boolean
         required: false
-        default: false
+        default: true
         description: "Basal Lock"
       negative_insulin:
         type: boolean
@@ -103,7 +103,7 @@ on:
       remote_carb_edit:
         type: boolean
         required: false
-        default: false
+        default: true
         description: "Remote Carb Delete and Edit from LoopFollow"
 
 permissions:
@@ -122,7 +122,7 @@ jobs:
       PATCH_REPO: loopandlearn/customization
       PATCH_REF: main
       TARGET_REPO: "oddst/LoopWorkspace"
-      TARGET_BRANCH: "dev"
+      TARGET_BRANCH: "main"
     steps:
       - name: Update this fork of the builder
         if: github.repository != env.BUILDER_REPO
